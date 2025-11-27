@@ -1,0 +1,113 @@
+<div class="character-list-container">
+  <mat-toolbar color="primary" class="main-toolbar">
+    <h1>🎬 Rick and Morty Characters</h1>
+  </mat-toolbar>
+
+  <div class="content-wrapper">
+    <!-- Search Section -->
+    <div class="search-section">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Buscar por nombre...</mat-label>
+        <input
+          matInput
+          type="text"
+          [(ngModel)]="searchQuery"
+          (keyup.enter)="searchCharacter()"
+          placeholder="Ej: Rick Sanchez"
+        />
+        <button mat-icon-button matSuffix (click)="clearSearch()" matTooltip="Limpiar búsqueda">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="searchCharacter()" class="search-btn">
+        <mat-icon>search</mat-icon>
+        Buscar
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    @if(isLoading()){
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando personajes...</p>
+    </div>
+    }
+
+    <!-- Error State -->
+    @if(error()){
+    <div class="error-container">
+      <mat-card class="error-card">
+        <mat-card-content>
+          <mat-icon class="error-icon">error</mat-icon>
+          <p>{{ error() }}</p>
+          <button mat-raised-button color="warn" (click)="clearSearch()">
+            <mat-icon>refresh</mat-icon>
+            Reintentar
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    }
+
+    <!-- Characters Grid -->
+    @if(!isLoading() && charactersDisplay().length > 0){
+    <div class="characters-grid">
+      @for(character of charactersDisplay(); track character.id){
+      <mat-card class="character-card" [class.alive]="character.status === 'Alive'" [class.dead]="character.status === 'Dead'" [class.unknown]="character.status === 'unknown'">
+        <img mat-card-image [src]="character.image" [alt]="character.name" class="character-image" />
+        <mat-card-header>
+          <mat-card-title>{{ character.name }}</mat-card-title>
+          <mat-card-subtitle>
+            <mat-chip [class]="'status-' + character.status.toLowerCase()">
+              {{ character.status }}
+            </mat-chip>
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="character-info">
+            <p><strong>Species:</strong> {{ character.species }}</p>
+            <p><strong>Type:</strong> {{ character.type || 'Unknown' }}</p>
+            <p><strong>Gender:</strong> {{ character.gender }}</p>
+            <p><strong>Origin:</strong> {{ character.origin.name }}</p>
+            <p><strong>Location:</strong> {{ character.location.name }}</p>
+          </div>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-button color="primary" (click)="viewCharacterDetails(character.id)">
+            <mat-icon>favorite</mat-icon>
+            Detalles
+          </button>
+        </mat-card-actions>
+      </mat-card>
+      }
+    </div>
+    }
+
+    <!-- No Results -->
+    @if(!isLoading() && charactersDisplay().length === 0 && !error()){
+    <div class="no-results-container">
+      <mat-card class="no-results-card">
+        <mat-card-content>
+          <mat-icon class="empty-icon">search_off</mat-icon>
+          <h3>No se encontraron personajes</h3>
+          <p>Intenta con otro término de búsqueda</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    }
+
+    <!-- Pagination -->
+    @if(!isLoading() && totalPages() > 1){
+    <mat-paginator
+      [length]="totalPages() * 20"
+      [pageSize]="20"
+      [pageSizeOptions]="[20]"
+      [pageIndex]="currentPage() - 1"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+      aria-label="Seleccionar página"
+    >
+    </mat-paginator>
+    }
+  </div>
+</div>

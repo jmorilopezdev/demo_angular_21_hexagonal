@@ -1,0 +1,377 @@
+.location-list-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  transition: background-color 0.3s ease;
+
+  :host-context(.dark-theme) & {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  }
+
+  .main-toolbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .content-wrapper {
+    flex: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+    overflow-y: auto;
+  }
+}
+
+.search-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  align-items: flex-end;
+
+  .search-field {
+    flex: 1;
+    min-width: 250px;
+
+    ::ng-deep .mdc-text-field {
+      width: 100%;
+    }
+  }
+
+  .search-btn {
+    height: 56px;
+    padding: 0 32px;
+    min-width: 140px;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 20px;
+
+  p {
+    font-size: 1.1rem;
+    color: #555;
+    margin: 0;
+
+    :host-context(.dark-theme) & {
+      color: #b0b0b0;
+    }
+  }
+}
+
+.error-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  margin-bottom: 20px;
+
+  .error-card {
+    width: 100%;
+    max-width: 600px;
+    background: #ffebee;
+    border-left: 4px solid #d32f2f;
+    transition: background-color 0.3s ease;
+
+    :host-context(.dark-theme) & {
+      background: #3f1a1a;
+      border-left-color: #ff5252;
+    }
+
+    mat-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+
+      .error-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        color: #d32f2f;
+
+        :host-context(.dark-theme) & {
+          color: #ff5252;
+        }
+      }
+
+      p {
+        color: #d32f2f;
+        font-weight: 500;
+        margin: 0;
+
+        :host-context(.dark-theme) & {
+          color: #ff5252;
+        }
+      }
+
+      button {
+        margin-top: 8px;
+      }
+    }
+  }
+}
+
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+
+  .location-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    mat-card-header {
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+
+      mat-card-title {
+        margin: 0;
+        font-size: 1.3rem;
+        color: white;
+      }
+
+      mat-card-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        margin-top: 8px;
+
+        .location-type {
+          display: inline-block;
+          background: rgba(255, 255, 255, 0.2);
+          padding: 4px 12px;
+          border-radius: 16px;
+          font-size: 0.85rem;
+          font-weight: 600;
+        }
+      }
+    }
+
+    mat-card-content {
+      padding: 20px;
+
+      .location-info {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .info-item {
+          display: flex;
+          gap: 12px;
+          align-items: flex-start;
+
+          .info-icon {
+            color: #667eea;
+            flex-shrink: 0;
+            margin-top: 2px;
+          }
+
+          .info-content {
+            flex: 1;
+
+            strong {
+              display: block;
+              color: #333;
+              font-size: 0.9rem;
+              margin-bottom: 4px;
+            }
+
+            p {
+              margin: 0;
+              color: #666;
+              font-size: 0.95rem;
+            }
+          }
+        }
+      }
+    }
+
+    mat-card-actions {
+      padding: 8px 16px;
+      border-top: 1px solid #eee;
+
+      button {
+        flex: 1;
+
+        mat-icon {
+          margin-right: 8px;
+        }
+      }
+    }
+  }
+}
+
+.no-results-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+
+  .no-results-card {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    transition: background-color 0.3s ease;
+
+    :host-context(.dark-theme) & {
+      background: rgba(45, 45, 68, 0.95);
+    }
+
+    mat-card-content {
+      padding: 40px;
+
+      .empty-icon {
+        font-size: 64px;
+        width: 64px;
+        height: 64px;
+        color: #bdbdbd;
+        margin-bottom: 16px;
+
+        :host-context(.dark-theme) & {
+          color: #555;
+        }
+      }
+
+      h3 {
+        margin: 0 0 8px 0;
+        color: #333;
+        font-size: 1.3rem;
+
+        :host-context(.dark-theme) & {
+          color: #e0e0e0;
+        }
+      }
+
+      p {
+        color: #999;
+        margin: 0;
+
+        :host-context(.dark-theme) & {
+          color: #b0b0b0;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep .mat-mdc-paginator {
+  background: white;
+  border-top: 1px solid #eee;
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1200px) {
+  .location-list-container .content-wrapper {
+    padding: 16px;
+  }
+
+  .locations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .search-section {
+    flex-direction: column;
+
+    .search-field {
+      width: 100%;
+    }
+
+    .search-btn {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .locations-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    .location-card {
+      mat-card-header {
+        padding: 12px;
+
+        mat-card-title {
+          font-size: 1.1rem;
+        }
+      }
+
+      mat-card-content {
+        padding: 12px;
+
+        .location-info {
+          gap: 12px;
+
+          .info-item {
+            gap: 10px;
+
+            .info-content {
+              strong {
+                font-size: 0.85rem;
+              }
+
+              p {
+                font-size: 0.9rem;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .location-list-container {
+    .main-toolbar h1 {
+      font-size: 1.3rem;
+    }
+
+    .content-wrapper {
+      padding: 12px;
+    }
+  }
+
+  .locations-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .search-section {
+    flex-direction: column;
+    gap: 8px;
+
+    .search-field {
+      width: 100%;
+    }
+
+    .search-btn {
+      width: 100%;
+    }
+  }
+}

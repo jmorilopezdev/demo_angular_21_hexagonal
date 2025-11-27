@@ -1,0 +1,126 @@
+<div class="location-list-container">
+  <mat-toolbar color="primary" class="main-toolbar">
+    <h1>🌍 Rick and Morty Locations</h1>
+  </mat-toolbar>
+
+  <div class="content-wrapper">
+    <!-- Search Section -->
+    <div class="search-section">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Buscar por nombre...</mat-label>
+        <input
+          matInput
+          type="text"
+          [(ngModel)]="searchQuery"
+          (keyup.enter)="searchLocation()"
+          placeholder="Ej: Earth"
+        />
+        <button mat-icon-button matSuffix (click)="clearSearch()" matTooltip="Limpiar búsqueda">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="searchLocation()" class="search-btn">
+        <mat-icon>search</mat-icon>
+        Buscar
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    @if(isLoading()){
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando locaciones...</p>
+    </div>
+    }
+
+    <!-- Error State -->
+    @if(error()){
+    <div class="error-container">
+      <mat-card class="error-card">
+        <mat-card-content>
+          <mat-icon class="error-icon">error</mat-icon>
+          <p>{{ error() }}</p>
+          <button mat-raised-button color="warn" (click)="clearSearch()">
+            <mat-icon>refresh</mat-icon>
+            Reintentar
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    }
+
+    <!-- Locations Grid -->
+    @if(!isLoading() && locationsDisplay().length > 0){
+    <div class="locations-grid">
+      @for(location of locationsDisplay(); track location.id){
+      <mat-card class="location-card">
+        <mat-card-header class="location-header">
+          <mat-card-title>{{ location.name }}</mat-card-title>
+          <mat-card-subtitle>
+            <span class="location-type">{{ location.type }}</span>
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="location-info">
+            <div class="info-item">
+              <mat-icon class="info-icon">public</mat-icon>
+              <div class="info-content">
+                <strong>Dimensión</strong>
+                <p>{{ location.dimension || 'Unknown' }}</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <mat-icon class="info-icon">people</mat-icon>
+              <div class="info-content">
+                <strong>Residentes</strong>
+                <p>{{ location.residents.length }} personaje(s)</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <mat-icon class="info-icon">event</mat-icon>
+              <div class="info-content">
+                <strong>Creada</strong>
+                <p>{{ location.created | date: 'mediumDate' }}</p>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-button color="primary" (click)="viewLocationDetails(location.id)">
+            <mat-icon>explore</mat-icon>
+            Ver detalles
+          </button>
+        </mat-card-actions>
+      </mat-card>
+      }
+    </div>
+    }
+
+    <!-- No Results -->
+    @if(!isLoading() && locationsDisplay().length === 0 && !error()){
+    <div class="no-results-container">
+      <mat-card class="no-results-card">
+        <mat-card-content>
+          <mat-icon class="empty-icon">search_off</mat-icon>
+          <h3>No se encontraron locaciones</h3>
+          <p>Intenta con otro término de búsqueda</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    }
+
+    <!-- Pagination -->
+    @if(!isLoading() && totalPages() > 1){
+    <mat-paginator
+      [length]="totalPages() * 20"
+      [pageSize]="20"
+      [pageSizeOptions]="[20]"
+      [pageIndex]="currentPage() - 1"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+      aria-label="Seleccionar página"
+    >
+    </mat-paginator>
+    }
+  </div>
+</div>

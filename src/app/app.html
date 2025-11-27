@@ -1,0 +1,47 @@
+<mat-toolbar color="primary" class="app-navbar">
+  <div class="navbar-content">
+    <div class="logo-section">
+      <mat-icon class="logo-icon">movie</mat-icon>
+      <h1 class="app-title">Rick and Morty API</h1>
+    </div>
+    <nav class="nav-links">
+      <a
+        mat-button
+        routerLink="/characters"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="nav-link"
+      >
+        <mat-icon>people</mat-icon>
+        <span>Personajes</span>
+      </a>
+      <a
+        mat-button
+        routerLink="/locations"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="nav-link"
+      >
+        <mat-icon>public</mat-icon>
+        <span>Locaciones</span>
+      </a>
+      <button
+        mat-icon-button
+        (click)="toggleTheme()"
+        [matTooltip]="themeService.isDarkTheme() ? 'Tema claro' : 'Tema oscuro'"
+        class="theme-toggle"
+        aria-label="Toggle theme"
+      >
+        <mat-icon>{{ themeService.isDarkTheme() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+    </nav>
+  </div>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet />
+</main>
+
+<footer class="app-footer">
+  <p>&copy; {{ year() }} Rick and Morty API Demo - Angular 21 with Hexagonal Architecture</p>
+</footer>

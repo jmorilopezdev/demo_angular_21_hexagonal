@@ -1,0 +1,76 @@
+@use '@angular/material' as mat;
+
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons+Outlined');
+
+// Incluir estilos base de Material
+@include mat.core();
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light Theme (Default) */
+body.light-theme,
+body:not(.dark-theme) {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #333;
+}
+
+/* Dark Theme */
+body.dark-theme {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #e0e0e0;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar - Light Theme */
+body.light-theme ::-webkit-scrollbar-track,
+body:not(.dark-theme) ::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+body.light-theme ::-webkit-scrollbar-thumb,
+body:not(.dark-theme) ::-webkit-scrollbar-thumb {
+  background: #667eea;
+}
+
+body.light-theme ::-webkit-scrollbar-thumb:hover,
+body:not(.dark-theme) ::-webkit-scrollbar-thumb:hover {
+  background: #764ba2;
+}
+
+/* Custom Scrollbar - Dark Theme */
+body.dark-theme ::-webkit-scrollbar-track {
+  background: #2d2d44;
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb {
+  background: #667eea;
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb:hover {
+  background: #8b9dff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
